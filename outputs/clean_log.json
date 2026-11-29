@@ -1,0 +1,10 @@
+{
+  "rows_raw": 10640,
+  "n_real_countries": 217,
+  "n_aggregates": 79,
+  "rows_aggregates_removed": 1960,
+  "rows_after_aggregates": 8680,
+  "null_values": 709,
+  "duplicate_rows": 0,
+  "rows_after_dedupe": 8680
+}
