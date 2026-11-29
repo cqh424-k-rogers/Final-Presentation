@@ -32,8 +32,8 @@ outputs/              # validation results and excluded-countries log
 
 ## How to run (raw to clean, no manual steps)
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/cqh424-k-rogers/Final-Presentation.git
+cd Final-Presentation
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
