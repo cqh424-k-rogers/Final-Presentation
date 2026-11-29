@@ -1,4 +1,3 @@
-"""
 
 import json
 import time
@@ -22,7 +21,6 @@ RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def fetch_all(path, params=None, per_page=1000, retries=3):
-    """Download every page of an API endpoint and return (records, url)."""
     params = dict(params or {})
     url = f"{BASE}/{path}"
     records, page = [], 1
@@ -39,9 +37,9 @@ def fetch_all(path, params=None, per_page=1000, retries=3):
             except (requests.RequestException, ValueError):
                 if attempt == retries - 1:
                     raise
-                time.sleep(2 ** attempt)   # wait 1s, 2s, then give up
+                time.sleep(2 ** attempt)   
 
-        # The API returns [metadata, records]. An error is a one-item list.
+       
         if len(payload) < 2 or payload[1] is None:
             raise RuntimeError(f"Unexpected response: {str(payload)[:300]}")
 
@@ -54,7 +52,6 @@ def fetch_all(path, params=None, per_page=1000, retries=3):
 
 
 def save_raw(name, path, params=None):
-    """Fetch an endpoint and write the raw records plus a retrieval record."""
     records, url = fetch_all(path, params)
     out = {
         "url": url,
